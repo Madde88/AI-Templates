@@ -7,9 +7,7 @@ Functional UX, visual UX and accessibility checklist, WCAG 2.2 based and platfor
 ## Touch targets and moving
 
 - [ ] Measure the touch target in screen pixels, not in model units: interactive items and handles are at least 44 × 44 px at the smallest and largest zoom.
-- [ ] Small control points (for example midpoints) have their own documented size and are thinned out when crowded.
-- [ ] Selected item: solid accent frame. Item under the pointer: faint frame. Both differ from keyboard focus.
-- [ ] A pinch that starts on an item zooms but does not move the item.
+- [ ] Selected and hovered states are visible and differ from keyboard focus.
 - [ ] Pointer capture and the platform's touch-action setting make sure a drag does not scroll the page on mobile.
 - [ ] Enough distance between adjacent touch targets so that the wrong item is not selected.
 
@@ -29,7 +27,7 @@ Functional UX, visual UX and accessibility checklist, WCAG 2.2 based and platfor
 
 - [ ] Animations and transitions are turned off or reduced under `prefers-reduced-motion: reduce`.
 - [ ] Every meaningful graphic element has an accessible name (for example `<title>` or `aria-label`).
-- [ ] Information is not conveyed by color alone (for example locked and unlocked points differ by filled and hollow).
+- [ ] Information is not conveyed by color alone (for example a state also has an icon or text).
 - [ ] Light and dark theme follow the operating system and can be chosen manually.
 - [ ] Contrast according to WCAG 2.2 AA: text 4.5:1, large text and UI components 3:1, in both themes.
 

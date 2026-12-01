@@ -219,7 +219,7 @@ Report in at most 10 lines: PR link, gate result, open questions.
 
 - **One gate command and one slow full gate.** For example `pnpm check` (format, lint, types, tests, AI-file checks) and `pnpm check:full` (adds the slow suites). _Why:_ agents and humans run the same command, so "green" means one thing. Source: `AGENTS.md` → "Commands".
 - **Acceptance tests per requirement ID, written first** by test-engineer from `plan.md` only, in parallel with the implementers; the ID is in the test name. _Why:_ tests written without seeing the code test the requirement, not the implementation. Source: `skills/testing-standards/SKILL.md` §3.
-- **`SKIPPED` is never green.** An environment-dependent skip prints its reason and fails in CI (for example `APP_REQUIRE_DB=1`). Source: `testing-standards` §8.
+- **`SKIPPED` is never green.** An environment-dependent skip prints its reason and fails in CI (for example `APP_REQUIRE_DB=1`). Source: `testing-standards` §5.
 - **CI unavailable** (for example billing): the local full gate with the real database becomes authoritative; the PR says so under Validation. (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
 - **CI runs only what a change needs.** Workflows run on ready PRs only, with path filters; browser tests run nightly on `main` and skip a night with no code change; a PR without code runs a light workflow; long suites run once, before the PR is marked ready. Patterns: `templates/skills/testing-standards/SKILL.md` §10. _Why:_ a private repo's CI quota ran out in 8 days from per-push runs on drafts.
 - **A flaky test can be a product bug.** Find the root cause first, never loosen or retry; before blaming a PR for a red test, run it with `--repeat-each 10` on `main`.

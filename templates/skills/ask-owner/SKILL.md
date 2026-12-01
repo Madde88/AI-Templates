@@ -72,7 +72,7 @@ Never create or append to a decision log. The answer goes where it belongs:
 
 An answer that decides more than one of these is applied in each place.
 
-1. **Quote verbatim.** Do not correct, summarize or add anything to <owner>'s answer, and keep the language it was given in. If she answers with a letter, write out the option: `"B" (= <the option's text>)`. The line in the issue (a skill gets the sentence in step 3):
+1. **Quote verbatim.** Do not correct, summarize or add anything to <owner>'s answer, and keep the language it was given in. If <owner> answers with a letter, write out the option: `"B" (= <the option's text>)`. The line in the issue (a skill gets the sentence in step 3):
    ```text
    - <Topic> (<requirement ID or –>) (<owner> <YYYY-MM-DD>): "<<owner>'s answer, verbatim>". Interpretation: <one sentence, only if the answer needs it>
    ```

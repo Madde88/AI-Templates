@@ -166,8 +166,8 @@ Replace the bullets with your project's security requirements; keep the shape (o
 
 Detailed checkpoints: [references/ux-a11y.md](references/ux-a11y.md). Add your project's requirement IDs to each line.
 
-- Interactive targets are at least 44 × 44 px on screen at all zoom levels (WCAG 2.2 target size is a floor of 24 × 24 px; 44 is the touch guideline). A pinch that starts on an item does not move it.
-- Visible keyboard focus. Buttons, menus and dialogs can be used with the keyboard. WCAG 2.2 AA for everything except gesture-only drawing surfaces.
+- Interactive targets are at least 44 × 44 px on screen at all zoom levels (WCAG 2.2 target size is a floor of 24 × 24 px; 44 is the touch guideline).
+- Visible keyboard focus. Buttons, menus and dialogs can be used with the keyboard. WCAG 2.2 AA for everything except gesture-only surfaces.
 - Every drag movement has an alternative without dragging.
 - Animations respect `prefers-reduced-motion`.
 - Graphics that carry meaning have an accessible name.

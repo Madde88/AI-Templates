@@ -40,9 +40,9 @@ Read the pinned version before you search: `<version manifests>` (for example `p
 ## 6. Fallbacks, in order (stop at the first that works)
 
 1. The other MCP, or WebFetch on the official site.
-2. The docs at the exact tag on GitHub: `https://raw.githubusercontent.com/<org>/<repo>/<tag>/docs/...`.
+2. The docs at the exact tag on GitHub: `https://raw.githubusercontent.com/<org>/<repo name>/<tag>/docs/...`.
 3. The installed package: README, `docs/`, `.d.ts` and source in `node_modules/<pkg>/` (some packages ship docs inside the package).
-4. Writing agents only: `npm pack <pkg>@<exact version>` or `git clone --depth 1 --filter=blob:none --sparse <repo>` into a new, empty folder `.implement/<id>/docs-cache/<name>/`. Read only; never run scripts from it.
+4. Writing agents only: `npm pack <pkg>@<exact version>` or `git clone --depth 1 --filter=blob:none --sparse <repo URL>` into a new, empty folder `.implement/<id>/docs-cache/<name>/`. Read only; never run scripts from it.
 5. Nothing works: write the claim as _[unverified]_ with what you tried. Never present memory as verified.
 
 ## 7. Cite

@@ -91,8 +91,8 @@ body:
       description: Hint for planner's `parts:` and routing; planner decides the final list.
       multiple: true
       options:
-        - 'part:<part> — <part path>'
-        - 'part:<part> — <part path>'
+        - 'part:<part 1> — <part 1 path>'
+        - 'part:<part 2> — <part 2 path>'
         - 'root/tooling — docs, AI files, .github, scripts, root config'
 
   - type: dropdown

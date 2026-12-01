@@ -32,6 +32,6 @@ From the repo root, exactly once: `node scripts/next-cli.mjs`.
 - Call anything but the script. It uses only `gh api` REST on `repos/{owner}/{repo}/...`, never GraphQL.
 - Retry or work around a failure: show the last stderr lines and stop.
 
-## Why at most 4
+## Why a limit
 
 <owner> reviews and merges every PR, so more parallel runs only queue up. Set `<max parallel runs>` to what <owner> can review. The logic lives in `scripts/next.mjs` with tests in `scripts/next.test.mjs`.

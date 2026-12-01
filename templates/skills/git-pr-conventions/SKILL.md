@@ -19,7 +19,7 @@ description: 'Git and PR rules for the project: never push to main, branch name 
 - Pattern: `feat/<issue>-<slug>`, e.g. `feat/42-generous-hit-area`. Without an issue: `feat/<id>-<slug>` where `<id>` is the task file's name.
 - `<slug>`: English, kebab-case, at most 5 words (from `## Routing` in `plan.md`, or from the issue title in step 1).
 - From `/lesson`: `feat/lesson-<slug>`, created from `origin/main` (`lesson` §8).
-- Every branch name contains the issue number and part of the issue title, also the parent orchestrator's own branches and `/lesson` branches: work without an issue gets one first, and a lesson branch is `feat/<issue>-lesson-<slug>` with the issue it came from (else the lesson-candidates issue). A generated session branch name (`claude/...`) is never used for a PR.
+- Every branch name contains the issue number and part of the issue title, also the parent orchestrator's own branches: work without an issue gets one first. `/lesson` branches follow the line above. A generated session branch name (`claude/...`) is never used for a PR.
 - Created from an updated base: `git fetch origin && git switch -c feat/<issue>-<slug> origin/<base>`.
 - **Check:** `git branch --show-current` is never `main` before anything is committed.
 
@@ -83,7 +83,7 @@ Applies to projects with a UI and a browser test tool.
 
 - CI's e2e job uploads the test report and screenshots as an Actions artifact.
 - ui-verifier's screenshots are committed to the orphan branch `pr-assets`, in the folder `<id>/`. The branch is never merged. Step by step: [references/pr-assets.md](references/pr-assets.md).
-- The images are embedded with `https://github.com/<org>/<repo>/blob/pr-assets/<id>/<file>.png?raw=true` (`gh repo view --json nameWithOwner -q .nameWithOwner`).
+- The images are embedded with `https://github.com/<org>/<repo name>/blob/pr-assets/<id>/<file>.png?raw=true` (`gh repo view --json nameWithOwner -q .nameWithOwner`).
 - The report never links to local files, nor to `.implement/`.
 - UI PRs: Validation shows main | branch screenshot pairs from ui-verifier for the first `kind: ui` journey in `plan.md`, desktop and mobile (a second engine when the first is `SKIPPED`), each labelled with browser, viewport, theme and how the screen was reached. Other pairs go in the journey rows under Details → Traceability.
 - A journey ui-verifier marks `n/a (not on main)` gets only its branch screenshot. A visual check that was not done is stated plainly; never write "matches main" from reading code.

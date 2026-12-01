@@ -148,7 +148,7 @@ const deniedCommands = [
   'git ls-files ?Osh',
   'git ls-files --output=x',
   'git grep foo | head',
-  // round-2 review r2-1: `-e --` must not end option checking, and only space/tab split words
+  // `-e --` must not end option checking, and only space/tab split words
   'git grep -e -- -Osh',
   "git grep -e -- '-Otouch /tmp/pwned'",
   'git grep -ie -- -Osh',
@@ -156,14 +156,14 @@ const deniedCommands = [
   'git grep -e -- --untracked --no-exclude-standard -e KEY',
   'git grep -e -- -f .env',
   'git grep -e\u00a0-- -Osh',
-  // sr1-1: with -e not last in the bundle git takes the rest of it as the pattern, so the next word is an option
+  // with -e not last in the bundle git takes the rest of it as the pattern, so the next word is an option
   'git grep -en -Osh',
   'git grep -Fei -Osh -- package.json',
   'git grep -ee -Osh',
   'git grep -eie -Osh',
   'git grep -nee -Osh -- package.json',
   'git grep --exec=sh foo',
-  // r2-2: paths outside the working tree make git diff an implicit --no-index
+  // paths outside the working tree make git diff an implicit --no-index
   'git diff .env /etc/hostname',
   'git diff .env ~/.bashrc',
   'git diff .env ../outside.txt',

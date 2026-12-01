@@ -15,13 +15,13 @@ Keep knowledge where agents read it: change the one place that matters, as brief
 ## 1. Input
 
 - Empty: ask <owner> for the text or the link, and stop.
-- `https://github.com/<org>/<repo>/pull/<n>#discussion_r<id>`, or two numbers `<n> <id>` (PR number and comment id): a PR review comment, fetched as below.
-- `https://github.com/<org>/<repo>/pull/<n>#issuecomment-<id>`: a PR conversation comment, fetched with `gh api repos/<org>/<repo>/issues/comments/<id> --jq '{body, html_url}'`. It has no file or line.
+- `https://github.com/<org>/<repo name>/pull/<n>#discussion_r<id>`, or two numbers `<n> <id>` (PR number and comment id): a PR review comment, fetched as below.
+- `https://github.com/<org>/<repo name>/pull/<n>#issuecomment-<id>`: a PR conversation comment, fetched with `gh api repos/<org>/<repo name>/issues/comments/<id> --jq '{body, html_url}'`. It has no file or line.
 - Anything else is the learning itself. Several separate learnings: ask <owner> to run `/lesson` once per learning, and stop.
 
 Fetch a review comment with the first that works (`{owner}/{repo}` when only numbers were given):
 
-1. `gh api repos/<org>/<repo>/pulls/comments/<id> --jq '{path, line, original_line, diff_hunk, body, html_url}'`.
+1. `gh api repos/<org>/<repo name>/pulls/comments/<id> --jq '{path, line, original_line, diff_hunk, body, html_url}'`.
 2. The GitHub MCP tool `pull_request_read` with `method: get_review_comments` for PR `<n>`; take the comment whose URL matches.
 3. Ask <owner> to paste the comment with its file and line.
 

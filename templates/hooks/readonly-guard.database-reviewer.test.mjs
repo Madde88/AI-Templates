@@ -51,7 +51,7 @@ test('database-reviewer: database-mutating commands a skill might suggest are bl
 
 test('a .claude path under .implement/ is blocked for Write, Edit and NotebookEdit with exit 2', () => {
   for (const dir of ['.claude', '.CLAUDE', '.Claude']) {
-    const skillFile = path.join(project, '.implement', '231', dir, 'skills', 'x', 'SKILL.md');
+    const skillFile = path.join(project, '.implement', '42', dir, 'skills', 'x', 'SKILL.md');
     for (const agent of ['planner', 'code-reviewer', 'security-reviewer', 'database-reviewer', 'ux-reviewer']) {
       for (const [tool, key] of [
         ['Write', 'file_path'],

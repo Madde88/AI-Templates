@@ -92,7 +92,7 @@ Three kinds. **Kit placeholders** you replace once. **Slots** are angle-bracket 
 
 ### Run-time fill-ins (leave as written)
 
-Everything else in angle brackets is filled in while the flow runs: `<id>`, `<n>`, `<slug>`, `<agent>`, `<base>`, `<scope>`, `<shaBeforeFix>`, `<pr-url>`, `<finding ID>`, `<file:line>`, `<org>` (the GitHub owner of the repo), `<YYYY-MM-DD>`, and the prose fill-ins of report formats such as `<what happened>`. Do not replace them.
+Everything else in angle brackets is filled in while the flow runs: `<id>`, `<n>`, `<slug>`, `<agent>`, `<base>`, `<scope>`, `<shaBeforeFix>`, `<pr-url>`, `<finding ID>`, `<file:line>`, `<org>` and `<repo name>` (the GitHub owner and name of the repo), `<repo URL>`, `<YYYY-MM-DD>`, and the prose fill-ins of report formats such as `<what happened>`. Do not replace them.
 
 ## Cloud and local
 
