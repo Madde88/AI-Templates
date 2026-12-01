@@ -1,0 +1,45 @@
+{
+  "_derivedFrom": "kit version 2026-12-01 (delete this key after copying)",
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "disableSkillShellExecution": true,
+  "permissions": {
+    "allow": [
+      "Bash(<package manager> *)",
+      "Bash(<build tool> build *)",
+      "Bash(<build tool> test *)",
+      "Bash(node *)",
+      "Bash(git *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue create *)",
+      "Bash(gh run view *)",
+      "Bash(ls *)",
+      "Bash(wc *)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:<docs site of your stack>)",
+      "mcp__Context7__*",
+      "mcp__claude_ai_Context7__*"
+    ],
+    "deny": ["Read(**/.env)", "Read(**/.env.local)", "Read(**/.env.*.local)", "Edit(/<generated paths>/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell|Monitor|Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/readonly-guard.mjs"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
