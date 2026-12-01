@@ -1,0 +1,106 @@
+# kit version 2026-12-01
+name: Task
+description: One task for /implement — one issue becomes one reviewable PR.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built with `/implement <issue>`; planner turns this into `plan.md`.
+        Task-specific decisions go in "Decisions that apply"; `<spec file>`, `<roadmap file>` and the skills are the source of truth for everything else. Never put a business rule here that <owner> has not decided.
+
+  - type: input
+    id: requirements
+    attributes:
+      # Grepped by implement SKILL.md step 1: rename both labels there together.
+      label: Requirement IDs
+      description: Requirement IDs from `<spec file>`, comma-separated. Optional for projects without a spec; if the item has none (a chore), write `–` and the source.
+      placeholder: REQ-07, REQ-12
+    validations:
+      required: true
+
+  - type: input
+    id: roadmap
+    attributes:
+      label: Roadmap item
+      description: Feature number or item ID from `<roadmap file>`.
+      placeholder: 5
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences on the user value.
+      placeholder: A user can <do something> so that <value>.
+
+  - type: textarea
+    id: criteria
+    attributes:
+      # Grepped by implement SKILL.md step 1: rename both labels there together.
+      label: Acceptance criteria
+      description: |
+        One line per criterion, each independently testable and starting with its requirement ID. Checklist or Given/When/Then.
+        Include at least one negative case (what must NOT happen) where relevant. No vague words ("fast", "intuitive"): cite the requirement ID or † value instead.
+      placeholder: |
+        - [ ] <ID>: Given … when … then …
+        - [ ] <ID>: … must NOT …
+    validations:
+      required: true
+
+  - type: textarea
+    id: journeys
+    attributes:
+      label: User journeys
+      description: |
+        The plan's columns. Actor: the user role (an optional "As a …, I want … so that …" line may go above the table). Kind: `ui` (run on desktop and mobile touch) or `cli` (exact commands and output). Criteria: the requirement IDs covered.
+      value: |
+        | ID | Actor | Start state | Steps | Expected result | Kind (ui/cli) | Criteria |
+        | -- | ----- | ----------- | ----- | --------------- | ------------- | -------- |
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: One item per line, each with a one-line reason.
+      placeholder: |
+        - <feature> — a later issue
+        - <feature> — a later stage
+        - <detail> — an open question
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions that apply
+      description: |
+        Optional. <owner>'s decisions for this task only, one per line, the answer verbatim. Product behaviour and scope belong in `<spec file>` or `<roadmap file>`, coding rules in a skill.
+      placeholder: |
+        - <topic> (<requirement ID or –>) (<owner> <YYYY-MM-DD>): "<answer, verbatim>"
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issues or PRs that must merge first (start `/implement` on that branch if unmerged), roadmap items, and open questions or DECISION NEEDED that block this task.
+      placeholder: |
+        - #8 (<prerequisite feature>) must be merged
+        - Q-26 — needed for criterion REQ-06
+
+  - type: dropdown
+    id: parts
+    attributes:
+      label: Parts touched
+      description: Hint for planner's `parts:` and routing; planner decides the final list.
+      multiple: true
+      options:
+        - 'part:<part> — <part path>'
+        - 'part:<part> — <part path>'
+        - 'root/tooling — docs, AI files, .github, scripts, root config'
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: Pick feature or chore.
+      multiple: true
+      options:
+        - feature
+        - chore
