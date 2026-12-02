@@ -3,7 +3,7 @@ name: testing-standards
 description: Test standard, lint policy, gates and troubleshooting for <project>. Use when writing or reviewing tests, putting requirement IDs in test names, handling tests that need a database or other external resource, considering a lint or analyzer suppression, running or interpreting the gates (<gate command>), reporting SKIPPED, or troubleshooting a bug (reproduce, failing test, fix).
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-02 -->
 
 # Test standard
 
@@ -100,9 +100,12 @@ Fill in the table with what your gate command runs. Run the gates when you are d
 | Lint and analyzers | `<linter>`, warnings as errors                                  | `<gate command>`                           |
 | Types and build    | `<compiler or type checker>`                                    | `<gate command>`                           |
 | Tests              | `<unit test framework>`                                         | `<gate command>`, or `<part test command>` |
+| Duplication        | a duplicate-code detector, for example jscpd (below)            | `<gate command>`                           |
 | AI files           | `<AI-file check command>`                                       | `<gate command>`                           |
 | CI                 | `<gate command>` on ready pull requests that change code (§10) | CI service                                 |
 | Slow gates         | integration and browser tests                                   | `<full gate command>`                      |
+
+Duplication gate: scan production code only (no tests, no generated code) and compare the duplicated **lines** with a baseline constant. Above it, fail and name each clone pair as `file:line`; below it, fail and ask to lower the baseline, so it only shrinks. Not a percentage: new code dilutes it and lets a new clone through (`coding-rules-general` Q5).
 
 Gate examples: .NET API `dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test`; .NET MAUI `dotnet build -warnaserror` plus unit tests (device and UI tests run in CI or on a device); Next.js `pnpm check` (format, lint, types, tests).
 

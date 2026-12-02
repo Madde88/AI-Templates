@@ -3,7 +3,7 @@ name: coding-rules-general
 description: Shared coding rules for all parts of <project>. Use when writing, changing or reviewing code, before adding a dependency, when a value is marked † in the requirements spec, when code deals with units or coordinates, or when unsure where domain logic belongs. Covers naming, small units, error handling, dead code, comments, less is more, pure domain logic, dependencies and generated code.
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-02 -->
 
 # Shared coding rules
 
@@ -134,6 +134,8 @@ Code a human can read, following modern code standards. One good/bad pair per ru
 | Q10 | SHOULD | No public API beyond the plan's contract                                                                                |
 | Q11 | SHOULD | No speculative generality ("for later")                                                                                 |
 | Q12 | SHOULD | A fix or refactor leaves the code smaller or equal, unless it adds required behavior                                    |
+
+Q5 is also a gate: a duplicate-code detector (for example jscpd) runs in `<gate command>` over production code, not tests or generated code. Its baseline is a count of duplicated lines, never a percentage (new code dilutes a percentage and lets a new clone through); it only shrinks, and a failure names each clone pair as `file:line` (`testing-standards` §8).
 
 Look up the pinned version's syntax and rules (`docs-lookup`) instead of using what you remember.
 

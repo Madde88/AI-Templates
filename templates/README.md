@@ -1,10 +1,10 @@
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-02 -->
 
 # Template kit
 
 A snapshot of the AI files of a repo that runs the workflow, made generic so you can copy it into a fresh repo. It is a starting point, not a package: nothing here is loaded by Claude Code until you copy it.
 
-Every file carries a `kit version 2026-12-01` line (after the frontmatter in skills, agents and rules; as a `_derivedFrom` key in the JSON file; on line 2 of `CLAUDE.template.md`, because its first line must stay `@AGENTS.md`; as a comment in code and YAML). The kit is a snapshot. When you improve a live file after copying it, compare it with a newer kit version at a retro (`ai-files` retro checklist).
+Every file carries a `kit version` line with the date of its last change (`2026-12-02` for the newest) (after the frontmatter in skills, agents and rules; as a `_derivedFrom` key in the JSON file; on line 2 of `CLAUDE.template.md`, because its first line must stay `@AGENTS.md`; as a comment in code and YAML). The kit is a snapshot. When you improve a live file after copying it, compare it with a newer kit version at a retro (`ai-files` retro checklist).
 
 ## What is in the kit
 
@@ -24,7 +24,7 @@ Left out on purpose: domain skills (entity references, file formats, UI editor p
 
 - **AI-file check** (`scripts/check-ai-files.mjs` with `check-ai-content.mjs` and `frontmatter.mjs`, no dependencies). Walks the repo and checks every skill, agent file, rule and `CLAUDE.md`/`AGENTS.md`: frontmatter parses, `name` matches the folder, agent fields, tools and models are ones Claude Code knows, preloaded skills exist, the line limits and `## Contents` rule of `ai-files`, references one level deep, the guard hook registered with its matcher. Output: one `file:line: message` per error and exit 1, or a count of agents, skills and rules and exit 0.
 - **Ready-issue report for `next`** (`scripts/next-cli.mjs`, pure logic in `next.mjs` and `next-graph.mjs`). Reads open issues, their "blocked by" links, labels and open PRs through read-only `gh api` GET calls; ranks the ready ones (critical-path label, then issues unblocked, then number); proposes at most `<max parallel runs>` with a warning per pair that shares a part label or a shared contract term; reports drift (dependencies without a link, wrong critical-path labels, cycles). Output: a plain-text report on stdout.
-- **SessionStart installer** (`scripts/setup-agent-env.mjs`). In cloud sessions (`CLAUDE_CODE_REMOTE=true`) installs the pinned SDK and browser binaries the full gate needs; locally it installs nothing. Output: one status line per tool (installed, present, or `SKIPPED (<reason>)`), never a failing exit, so a session always starts.
+- **SessionStart installer** (`scripts/setup-agent-env.mjs`). In cloud sessions (`CLAUDE_CODE_REMOTE=true`) installs the pinned SDK and browser binaries the full gate needs; locally it installs nothing and only probes the installed browsers (found, missing, or not checked when the probe fails). Output: one status line per tool (installed, present, or `SKIPPED (<reason>)`), never a failing exit, so a session always starts.
 
 ## Install
 
@@ -92,7 +92,7 @@ Three kinds. **Kit placeholders** you replace once. **Slots** are angle-bracket 
 
 ### Run-time fill-ins (leave as written)
 
-Everything else in angle brackets is filled in while the flow runs: `<id>`, `<n>`, `<slug>`, `<agent>`, `<base>`, `<scope>`, `<shaBeforeFix>`, `<pr-url>`, `<finding ID>`, `<file:line>`, `<org>` and `<repo name>` (the GitHub owner and name of the repo), `<repo URL>`, `<YYYY-MM-DD>`, and the prose fill-ins of report formats such as `<what happened>`. Do not replace them.
+Everything else in angle brackets is filled in while the flow runs: `<id>`, `<n>`, `<slug>`, `<agent>`, `<base>`, `<scope>`, `<shaBeforeFix>`, `<pr-url>`, `<finding ID>`, `<file:line>`, `<org>` and `<repo name>` (the GitHub owner and name of the repo; in `settings.template.json` replace them once), `<repo URL>`, `<YYYY-MM-DD>`, and the prose fill-ins of report formats such as `<what happened>`. Do not replace them.
 
 ## Cloud and local
 

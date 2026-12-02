@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// kit version 2026-12-01
+// kit version 2026-12-02
 // PreToolUse guard for the read-only agents; registered in settings.json so it also fires in subagents.
 // Exit 0 lets the call through, exit 2 blocks it (stderr is the reason Claude sees).
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -20,6 +21,9 @@ const SHELL_TOOLS = new Set(['Bash', 'PowerShell', 'Monitor']);
 // so the allowlist below only ever sees one simple command.
 const FORBIDDEN_SHELL = /[;&|<>`$(){}\\\n\r]/;
 
+// The hook timeout is 10 s and a write runs two git calls.
+const GIT_TIMEOUT_MS = 2_000;
+
 /** @param {unknown} input parsed hook stdin
  * @returns {{ allow: true } | { allow: false, reason: string }} */
 export function decide(input, env = {}) {
@@ -35,19 +39,49 @@ export function decide(input, env = {}) {
   return { allow: true };
 }
 
-// Write tools: only paths below <project>/.implement/ are allowed.
+// Write tools: only paths below <root>/.implement/ are allowed, for the roots implementRoots finds.
 function decideWrite(agent, tool, input, env) {
   const toolInput = input.tool_input;
   if (!isObject(toolInput)) return deny('tool_input missing');
   const target = toolInput.file_path ?? toolInput.notebook_path;
   if (typeof target !== 'string' || target === '') return deny('file path missing');
-  const projectDir = projectDirOf(input, env);
-  if (!projectDir) return deny('CLAUDE_PROJECT_DIR is not set');
-  if (!insideImplementDir(projectDir, target))
-    return deny(`${agent} is read-only: ${tool} is only allowed under .implement/ (got ${target})`);
+  const roots = implementRoots(projectDirOf(input, env), input.cwd);
+  if (roots.length === 0) return deny('CLAUDE_PROJECT_DIR is not set');
+  const root = roots.find((r) => insideImplementDir(r, target));
+  if (root === undefined) return deny(`${agent} is read-only: ${tool} is only allowed under .implement/ (got ${target})`);
   // A .claude path segment under .implement/ could plant a skill or agent file that is later loaded.
-  if (hasClaudeSegment(projectDir, target)) return deny(`${agent} is read-only: ${tool} to a .claude path is not allowed (got ${target})`);
+  if (hasClaudeSegment(root, target)) return deny(`${agent} is read-only: ${tool} to a .claude path is not allowed (got ${target})`);
   return { allow: true };
+}
+
+/** Roots whose .implement/ a read-only agent may write: projectDir, plus cwd's git toplevel in the same repository. */
+export function implementRoots(projectDir, cwd) {
+  if (!projectDir) return [];
+  // A session that entered a worktree keeps CLAUDE_PROJECT_DIR at the main checkout; its cwd is in the worktree.
+  if (typeof cwd !== 'string' || !path.isAbsolute(cwd)) return [projectDir];
+  const here = gitLines(cwd, ['--show-toplevel', '--git-common-dir']);
+  const base = gitLines(projectDir, ['--git-common-dir']);
+  if (here?.length !== 2 || base?.length !== 1) return [projectDir];
+  const [toplevel, commonDir] = here;
+  if (realpathOrSelf(commonDir) !== realpathOrSelf(base[0])) return [projectDir];
+  return realpathOrSelf(toplevel) === realpathOrSelf(projectDir) ? [projectDir] : [projectDir, toplevel];
+}
+
+// Output lines of `git rev-parse`, or null on any failure (the caller falls back to projectDir).
+function gitLines(dir, flags) {
+  const result = spawnSync('git', ['-C', dir, 'rev-parse', '--path-format=absolute', ...flags], {
+    encoding: 'utf8',
+    timeout: GIT_TIMEOUT_MS,
+    stdio: ['ignore', 'pipe', 'ignore'],
+    env: withoutGitEnv(),
+  });
+  if (result.status !== 0) return null;
+  return result.stdout.split('\n').filter((line) => line !== '');
+}
+
+// GIT_DIR, GIT_WORK_TREE and similar would redirect the answer, so none are passed on.
+function withoutGitEnv() {
+  return Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
 }
 
 function hasClaudeSegment(projectDir, target) {
@@ -103,9 +137,9 @@ function childDirs(dir) {
     .map((d) => path.join(dir, d.name));
 }
 
-/** True when `target` resolves (symlinks included) to a path below <projectDir>/.implement/. */
+/** True when absolute `target` resolves (symlinks included) to a path below <projectDir>/.implement/. */
 export function insideImplementDir(projectDir, target) {
-  if (target.includes('\0')) return false;
+  if (target.includes('\0') || !path.isAbsolute(target)) return false;
   const root = path.join(realpathOrSelf(path.resolve(projectDir)), '.implement');
   const resolved = realpathDeep(path.resolve(projectDir, target));
   const rel = path.relative(root, resolved);
