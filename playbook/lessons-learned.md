@@ -40,6 +40,7 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 ### Nothing only in context [§7]
 
 - Every follow-up, gap or open question becomes an issue or an issue comment at once. — a lesson from running the workflow, approved in practice
+- An agent denied an action that is its job gets a narrow, written allow rule in the repository (paired with deny rules), reviewed in a PR; the owner is not made to do the routine step, and the denial is never worked around. — `parent-orchestrator` (owner decision)
 - Follow-ups waiting for refinement go in one inbox file that only the parent reads. — `parent-orchestrator` → "Refinement inbox"
 
 ### PR flow [§8]
@@ -57,6 +58,7 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 - Read the documentation, not memory; for every AI-file change, read the Claude Code docs page first. — `docs-lookup` (owner decision)
 - Night mode: at most one line per event, no tips; on return, one status with what to merge and the open questions. — `parent-orchestrator` (owner decision)
 - At most 4 active child runs, critical path first. — `next` (owner decision; raised from 3)
+- After each merge batch the parent closes issues another PR finished and keeps the board true. — `parent-orchestrator` (owner decision)
 
 ### Flaky tests and CI [§9, §12]
 
@@ -78,10 +80,13 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 
 These are **candidate, not approved**. They are not rules; each waits for the owner's decision through `/lesson`. "Observed" items come from the parent orchestrator's runs; the rest were collected in an issue of candidates. Items marked _stack_ would not transfer as generic rules.
 
+- Check an older issue's criteria against `main` before starting it; other PRs may have done parts of it [§3]. — observed, not approved
 - Ask in user terms: a question the owner answered with "?" had been phrased in implementation terms [§6]. — observed, not approved
 - Lesson candidates collect in one issue until approved [§7]. — observed, not approved
 - A one-time merge permission does not carry over [§8]. — observed, not approved
 - A stacked PR says "builds on PR <n>; merge after", and conflicts with unmerged PRs wait for their merge [§8]. — observed, not approved
+- When two PRs touch the same file, decide the merge order up front; the second merges `main` after the first [§8]. — observed, not approved
+- Run a new scheduled workflow once by hand right after it merges; the first scheduled run can be delayed or skipped [§9]. — observed, not approved
 - Put the required environment and "stop leftover servers" in every brief and child prompt: a missing rate-limit key made dozens of signed-in end-to-end tests fail, and a stale dev server reused by `reuseExistingServer` gave the same failure [§9]. — observed, not approved
 - When CI is unavailable, the local full gate with the real database is authoritative, and the PR says so [§9]. — observed, not approved
 - A pure refactor of test code is proven: sorted test list unchanged, requirement IDs equal, line counts before → after, an independent equivalence review [§9]. — observed, not approved
@@ -89,6 +94,7 @@ These are **candidate, not approved**. They are not rules; each waits for the ow
 - Repeat new or changed end-to-end tests (`--repeat-each 10`) on every browser and viewport project they run on, not only Chromium: a one-in-ten mobile WebKit flake from a changed tap helper passed a Chromium-only repeat [§9]. — observed, not approved
 - Check state cheapest first: notifications, then session summaries, then transcript events only when stuck (about 10× the cost) [§11]. — observed, not approved
 - Before the owner sleeps, schedule a restart check after the usage window resets, and restart stopped sessions with "continue where you were" [§12]. — observed, not approved
+- Near a usage cap, a run saves on extra rounds, never on the review screenshots or required gates [§12]. — observed, not approved
 - Write a handoff file before `/compact`; keep nothing in context that is not also in a file or an issue [§13]. — observed, not approved
 
 - Fix every security COULD finding, not only MUST and SHOULD. — candidate, not approved

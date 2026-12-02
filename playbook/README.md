@@ -1,6 +1,6 @@
 # Agentic workflow playbook
 
-A multi-agent Claude Code workflow that takes an issue from plan to pull request at a stated quality bar, with one human owner who decides and merges. It is written from running the workflow in practice (kit version 2026-12-01) so that you can run it in a new .NET API, .NET MAUI or Next.js project, in the cloud (claude.ai/code) or locally (Claude Code CLI or desktop).
+A multi-agent Claude Code workflow that takes an issue from plan to pull request at a stated quality bar, with one human owner who decides and merges. It is written from running the workflow in practice (kit version 2026-12-02) so that you can run it in a new .NET API, .NET MAUI or Next.js project, in the cloud (claude.ai/code) or locally (Claude Code CLI or desktop).
 
 ## 0. How to read this
 
@@ -224,6 +224,7 @@ Report in at most 10 lines: PR link, gate result, open questions.
 - **CI runs only what a change needs.** Workflows run on ready PRs only, with path filters; browser tests run nightly on `main` and skip a night with no code change; a PR without code runs a light workflow; long suites run once, before the PR is marked ready. Patterns: `templates/skills/testing-standards/SKILL.md` §10. _Why:_ a private repo's CI quota ran out in 8 days from per-push runs on drafts.
 - **A flaky test can be a product bug.** Find the root cause first, never loosen or retry; before blaming a PR for a red test, run it with `--repeat-each 10` on `main`.
 - **Reuse before writing.** Search the repo for an existing function, component, hook or constant first; review treats a re-implementation as a MUST (`coding-rules-general` Q5).
+- **A duplication gate keeps it that way.** A duplicate-code detector in the gate scans production code against a shrink-only baseline of duplicated lines, not a percentage, and names each clone pair as `file:line`. _Why:_ new code dilutes a percentage, so a new clone passes. Source: `testing-standards` §8.
 - **Environment pitfalls cost whole runs.** A missing rate-limit key made dozens of signed-in end-to-end tests fail, and a stale dev server without the key, reused by Playwright's `reuseExistingServer`, gave the same failure. Put the required environment and "stop leftover servers" in every brief and child prompt.
 - **Pure-refactor proof for test code:** the sorted test list before and after is identical, requirement IDs are equal, line counts before → after are stated, and an independent reviewer checks behavioural equivalence. A review states the measure it improves: "fewer tests" is not "shorter test code". (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
 - **Big audits are split per part** (duplication, constants, magic strings, naming, tests), one agent each plus a coverage check, and each ends with a lesson and a gate so the problem does not return. _Why:_ one agent skimming the whole repo misses things and leaves no guard behind. (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
