@@ -9,6 +9,7 @@ The kit is a snapshot, versioned by the `kit version` line in each template's he
 ### Before you start
 
 - [ ] A GitHub repository with branch protection on `main` (only the owner merges) and the `gh` CLI signed in.
+- [ ] git 2.31 or later: the read-only guard finds a worktree's root with `git rev-parse --path-format=absolute`; older git falls back safely but worktree sessions then cannot write `.implement/`.
 - [ ] A current Claude Code. Features this workflow relies on have minimum versions: `onFailure` on hooks v2.1.295 ([hooks](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)), cross-session messaging v2.1.224 on macOS and Linux ([cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging)), reading `AGENTS.md` directly v2.1.277 ([memory → AGENTS.md](https://code.claude.com/docs/en/memory#agents-md)).
 - [ ] Cloud: a claude.ai account with access to Claude Code on the web, and the Claude GitHub App on the repository if you want PR auto-fix ([web](https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests)).
 - [ ] Local: decide how children run: background sessions started with `claude --bg --worktree <name>` (agent view, research preview, [agent view](https://code.claude.com/docs/en/agent-view)) or one terminal per `claude --worktree <name>` ([worktrees](https://code.claude.com/docs/en/worktrees)).

@@ -25,7 +25,17 @@
       "mcp__Context7__*",
       "mcp__claude_ai_Context7__*"
     ],
-    "deny": ["Read(**/.env)", "Read(**/.env.local)", "Read(**/.env.*.local)", "Edit(/<generated paths>/**)"]
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Edit(/<generated paths>/**)",
+      "Bash(gh api *.env*)",
+      "Bash(gh api * --input *)",
+      "Bash(gh api * -X DELETE*)",
+      "Bash(gh api */.ssh/*)",
+      "Bash(gh api *.pem*)"
+    ]
   },
   "hooks": {
     "PreToolUse": [

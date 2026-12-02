@@ -40,6 +40,7 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 ### Nothing only in context [§7]
 
 - Every follow-up, gap or open question becomes an issue or an issue comment at once. — a lesson from running the workflow, approved in practice
+- An agent denied an action that is its job gets a narrow, written allow rule in the repository (paired with deny rules), reviewed in a PR; the owner is not made to do the routine step, and the denial is never worked around. — `parent-orchestrator` (owner decision)
 - Follow-ups waiting for refinement go in one inbox file that only the parent reads. — `parent-orchestrator` → "Refinement inbox"
 
 ### PR flow [§8]
@@ -79,7 +80,6 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 
 These are **candidate, not approved**. They are not rules; each waits for the owner's decision through `/lesson`. "Observed" items come from the parent orchestrator's runs; the rest were collected in an issue of candidates. Items marked _stack_ would not transfer as generic rules.
 
-- An agent denied an action that is its job gets a narrow, written allow rule in the repository, reviewed in a PR; the owner is not made to do the routine step, and the denial is never worked around [§2]. — observed, not approved
 - Check an older issue's criteria against `main` before starting it; other PRs may have done parts of it [§3]. — observed, not approved
 - Ask in user terms: a question the owner answered with "?" had been phrased in implementation terms [§6]. — observed, not approved
 - Lesson candidates collect in one issue until approved [§7]. — observed, not approved
