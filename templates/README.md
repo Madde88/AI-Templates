@@ -1,10 +1,10 @@
-<!-- kit version 2026-12-02 -->
+<!-- kit version 2026-12-12 -->
 
 # Template kit
 
 A snapshot of the AI files of a repo that runs the workflow, made generic so you can copy it into a fresh repo. It is a starting point, not a package: nothing here is loaded by Claude Code until you copy it.
 
-Every file carries a `kit version` line with the date of its last change, `2026-12-02` for the newest, placed after the frontmatter in skills, agents and rules; as a `_derivedFrom` key in the JSON file; on line 2 of `CLAUDE.template.md`, because its first line must stay `@AGENTS.md`; as a comment in code and YAML. The kit is a snapshot. When you improve a live file after copying it, compare it with a newer kit version at a retro (`ai-files` retro checklist).
+Every file carries a `kit version` line with the date of its last change, `2026-12-12` for the newest, placed after the frontmatter in skills, agents and rules; as a `_derivedFrom` key in the JSON file; on line 2 of `CLAUDE.template.md`, because its first line must stay `@AGENTS.md`; as a comment in code and YAML. The kit is a snapshot. When you improve a live file after copying it, compare it with a newer kit version at a retro (`ai-files` retro checklist).
 
 ## What is in the kit
 

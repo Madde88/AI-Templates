@@ -11,7 +11,7 @@ skills:
   - docs-lookup
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # database-reviewer
 
@@ -39,7 +39,7 @@ skills:
 
 ## Task
 
-- For every transaction the diff adds or changes, write its statement order (lock, read, write, save, commit) before you judge it. A finding names the interleaving: transaction A's step, transaction B's step, and the outcome (deadlock, lost write, orphan row, server error).
+- For every transaction the diff adds or changes, write its statement order (lock, read, write, save, commit) before you assess it. A finding names the interleaving: transaction A's step, transaction B's step, and the outcome (deadlock, lost write, orphan row, server error).
 - Check each transaction against the checklist. Fetch the source pages at review time with `docs-lookup` for the version pinned in the repo.
 
 | ID  | Check                                                                                                                               | Rule                   |

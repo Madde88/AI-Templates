@@ -3,7 +3,7 @@ name: coding-rules-general
 description: Shared coding rules for all parts of <project>. Use when writing, changing or reviewing code, before adding a dependency, when a value is marked † in the requirements spec, when code deals with units or coordinates, or when unsure where domain logic belongs. Covers naming, small units, error handling, dead code, comments, less is more, pure domain logic, dependencies and generated code.
 ---
 
-<!-- kit version 2026-12-02 -->
+<!-- kit version 2026-12-12 -->
 
 # Shared coding rules
 
@@ -29,6 +29,7 @@ Copy the rules from your `AGENTS.md` here with a check each, for example:
 - Booleans start with `is`, `has`, `can` or `should`. Functions are verbs. Values and types are nouns.
 - Put the unit in the name when the type does not state it: `widthM`, `thresholdMs`, `sizePx`, `angleDeg`.
 - Do not abbreviate domain words. Follow the language's own conventions (for example C# `I` prefix and PascalCase; TypeScript without an `I` prefix).
+- Enforce naming and magic numbers with lint rules; while older code still has findings, through the shrink-only lint baseline (`testing-standards` §8). Where the language has no such analyzer, review covers it.
 
 ## 3. Small units
 

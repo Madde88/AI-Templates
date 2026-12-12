@@ -11,4 +11,4 @@ To check the hook tests: `cd templates/hooks && node --test`.
 
 ## License
 
-[MIT with the Commons Clause](LICENSE). Use, copy and modify the playbook and the templates freely in your own projects, private or public, at work too. Keep the copyright and license notice with any copy. You may not sell the playbook or the templates, or a product or service whose value comes mainly from them (for example a paid course, workflow pack or consulting offer built on this kit).
+[MIT with the Commons Clause](LICENSE). Use, copy and modify the playbook and the templates freely in your own projects, private or public, at work too. Keep the copyright and license notice with any copy. You may not sell the playbook or the templates, or a product or service whose value comes mainly from them (for example a paid training, workflow pack or consulting offer built on this kit).

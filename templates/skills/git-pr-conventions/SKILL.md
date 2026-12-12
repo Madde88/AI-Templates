@@ -3,7 +3,7 @@ name: git-pr-conventions
 description: 'Git and PR rules for the project: never push to main, branch name feat/[issue]-[slug], Conventional Commits with requirement ID, stacked PRs and squash merge, the PR template and the PR report, draft on remaining MUST or red gates, screenshots via the orphan branch pr-assets, and attribution lines. Use for branch, commit, push and gh pr create.'
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # git-pr-conventions
 
@@ -83,7 +83,7 @@ Applies to projects with a UI and a browser test tool.
 
 - CI's e2e job uploads the test report and screenshots as an Actions artifact.
 - ui-verifier's screenshots are committed to the orphan branch `pr-assets`, in the folder `<id>/`. The branch is never merged. Step by step: [references/pr-assets.md](references/pr-assets.md).
-- The images are embedded with `https://github.com/<org>/<repo name>/blob/pr-assets/<id>/<file>.png?raw=true` (`gh repo view --json nameWithOwner -q .nameWithOwner`).
+- The images are embedded as `![<what it shows>](https://github.com/<org>/<repo name>/blob/pr-assets/<id>/<file>.png?raw=true)` (`gh repo view --json nameWithOwner -q .nameWithOwner`); the alt text is never empty, because the GitHub mobile app shows an empty-alt image from a private repo as a blank box.
 - The report never links to local files, nor to `.implement/`.
 - UI PRs: Validation shows main | branch screenshot pairs from ui-verifier for the first `kind: ui` journey in `plan.md`, desktop and mobile (a second engine when the first is `SKIPPED`), each labelled with browser, viewport, theme and how the screen was reached. Other pairs go in the journey rows under Details → Traceability.
 - A journey ui-verifier marks `n/a (not on main)` gets only its branch screenshot. A visual check that was not done is stated plainly; never write "matches main" from reading code.

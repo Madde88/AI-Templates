@@ -3,7 +3,7 @@ name: review-checklist
 description: 'Review standard for code-reviewer, security-reviewer, database-reviewer, ux-reviewer and ui-verifier: the grades MUST/SHOULD/COULD, report format with finding ID, file:line, requirement ID and suggestion, and checkpoints for traceability and invented rules, architecture, tests, code quality, security, UX and accessibility, performance and UI verification.'
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # review-checklist
 
@@ -108,7 +108,7 @@ Re-review r2–r4 follows a fix round. It exists to confirm the fix, not to star
 | UX and accessibility                          |               |                   | ✔                | measures    |
 | Performance                                   | ✔             |                   |                  |             |
 | UI verification                               |               |                   | reads the result | ✔           |
-| User journeys                                 |               |                   | judges           | runs        |
+| User journeys                                 |               |                   | grades           | runs        |
 
 database-reviewer (optional) reviews transactions, row locks and lock order, concurrency and data consistency in persistence diffs, against the checklist in its agent file and the project's persistence skill.
 

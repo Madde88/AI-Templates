@@ -1,4 +1,4 @@
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # Screenshots to `pr-assets`
 
@@ -25,5 +25,5 @@ git worktree remove "$WT"
 
 - Requires git 2.42 or later for `--orphan` (check: `git version`). If unsupported: `SKIPPED (git too old)` in the report.
 - **Check:** `git ls-tree --name-only origin/pr-assets $ID/` lists the images.
-- Link in the report: `https://github.com/<org>/<repo name>/blob/pr-assets/<id>/<file>.png?raw=true`.
+- Embed in the report: `![<what it shows>](https://github.com/<org>/<repo name>/blob/pr-assets/<id>/<file>.png?raw=true)`, never with empty alt text (`git-pr-conventions`).
 - `pr-assets` is never the base of a PR and is never merged. A push there is not a push to `main`.
