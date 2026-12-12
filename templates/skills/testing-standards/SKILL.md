@@ -3,7 +3,7 @@ name: testing-standards
 description: Test standard, lint policy, gates and troubleshooting for <project>. Use when writing or reviewing tests, putting requirement IDs in test names, handling tests that need a database or other external resource, considering a lint or analyzer suppression, running or interpreting the gates (<gate command>), reporting SKIPPED, or troubleshooting a bug (reproduce, failing test, fix).
 ---
 
-<!-- kit version 2026-12-02 -->
+<!-- kit version 2026-12-12 -->
 
 # Test standard
 
@@ -19,7 +19,7 @@ Numbers marked _guideline_ are a **Default**. Anything that is a †-value in th
 4. **Deterministic.** No real clock, network or unseeded randomness. Time and randomness come in as parameters (`coding-rules-general` section 7).
 5. **Never weaken a test to get green.** This covers `.skip`, `.only`, `todo`, looser tolerance, removed assertions and `retry` that hides a failure. A test failure is fixed in the code or (if the test is wrong) by test-engineer with a justification. Deleting or merging a test the plan or a review finding lists is not weakening when every assertion it drops exists, with the same input, in a named remaining test (file:line).
 6. **A test checks one thing** (one behavior). The name says which. Several assertions are ok if they describe the same behavior. Each part keeps shared builders and factory helpers; no setup is copied between tests or redefined per file, and a test's own setup holds only what sets it apart from its neighbours.
-7. **Prove, do not assert.** "It works" means: the command was run, and the final lines are shown (number run, passed, `SKIPPED`).
+7. **Prove, do not assert.** "It works" means: the command was run on the current head, and the final lines are shown (number run, passed, failed, `SKIPPED`) with the commit sha they ran on (`git rev-parse --short HEAD`). A log from an earlier commit is not proof.
 
 ## 2. Test pyramid per part
 
@@ -73,7 +73,7 @@ The order is binding:
 Rules:
 
 - **Do not guess.** Three attempts without new insight: stop, report the state and what has been tried (the orchestrator allows at most 3 gate attempts, `implement`).
-- A flaky test can be a product bug: find the root cause first, never loosen or retry it. Before blaming a PR for a red test, run the same test repeatedly (for example `--repeat-each 10`) on `main`; if it also fails there, the PR is not the cause.
+- A bug or flaky test is diagnosed before code changes: prove the cause with a failing test or a repeat run that shows it. A flake can be a product bug. A retry, longer timeout, skip, serial mode or fewer workers is never the fix. Before blaming a PR for a red test, run the same test repeatedly (for example `--repeat-each 10`) on `main`; if it also fails there, the PR is not the cause.
 - Fixer: a bug without a failing test is not fixed.
 - Report format and template: `references/debugging.md`.
 
@@ -101,11 +101,12 @@ Fill in the table with what your gate command runs. Run the gates when you are d
 | Types and build    | `<compiler or type checker>`                                    | `<gate command>`                           |
 | Tests              | `<unit test framework>`                                         | `<gate command>`, or `<part test command>` |
 | Duplication        | a duplicate-code detector, for example jscpd (below)            | `<gate command>`                           |
+| Lint baseline      | the linter's count of findings for rules adopted late (below)   | `<gate command>`                           |
 | AI files           | `<AI-file check command>`                                       | `<gate command>`                           |
 | CI                 | `<gate command>` on ready pull requests that change code (§10) | CI service                                 |
 | Slow gates         | integration and browser tests                                   | `<full gate command>`                      |
 
-Duplication gate: scan production code only (no tests, no generated code) and compare the duplicated **lines** with a baseline constant. Above it, fail and name each clone pair as `file:line`; below it, fail and ask to lower the baseline, so it only shrinks. Not a percentage: new code dilutes it and lets a new clone through (`coding-rules-general` Q5).
+Shrink-only baseline gates: the duplication gate scans production code only (no tests, no generated code) and compares the duplicated **lines** with a baseline constant; the lint baseline counts the findings per rule of a rule turned on after code existed (for example naming convention, magic numbers; generated code excluded). Above the baseline, fail and name each new finding or clone pair as `file:line`; below it, fail and ask to lower the baseline, so it only shrinks. Never a percentage: new code dilutes it and lets a new finding through (duplication: `coding-rules-general` Q5; naming and magic numbers: `coding-rules-general` §2).
 
 Gate examples: .NET API `dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test`; .NET MAUI `dotnet build -warnaserror` plus unit tests (device and UI tests run in CI or on a device); Next.js `pnpm check` (format, lint, types, tests).
 

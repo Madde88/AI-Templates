@@ -49,6 +49,7 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 - Before "ready", merge all ready branches onto `main` in sequence and run the full gate. A clean text merge broke lint once: one PR moved a test helper, another added users of its old path. — `parent-orchestrator` (owner decision)
 - A slice that depends on an unmerged PR starts from its branch and uses merge commits only, no rebase or force-push. — `git-pr-conventions` → "Stacked PRs and merge"
 - The PR's upper part is at most 3000 characters, written short first; details below have no cap. — `git-pr-conventions` (owner decision)
+- PR images always have alt text: the GitHub mobile app shows an empty-alt image from a private repo as a blank box. — `git-pr-conventions` (owner decision)
 - The parent keeps at most one open PR of its own and adds small changes to it as commits. — `parent-orchestrator` → "Own PRs" (owner decision)
 
 ### Running [§10–13]
@@ -56,13 +57,15 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 - `/lesson` proposes one home, the wording and the reason, writes only after the owner's yes, and replaces rules instead of appending. Only the owner or the parent starts it. — `lesson` (owner decision)
 - A skill states the current rule, not its history. — `ai-files` (owner decision)
 - Read the documentation, not memory; for every AI-file change, read the Claude Code docs page first. — `docs-lookup` (owner decision)
-- Night mode: at most one line per event, no tips; on return, one status with what to merge and the open questions. — `parent-orchestrator` (owner decision)
-- At most 4 active child runs, critical path first. — `next` (owner decision; raised from 3)
+- Night mode: no text on routine events, only questions and blockers; one status when the runs are done, with what to merge and the open questions. — `parent-orchestrator` (owner decision)
+- Keep the handoff as a dated file and read the newest one right after a compaction or a restart. — `parent-orchestrator` (owner decision)
+- At most 4 active child runs, critical path first, then work that sets a pattern (a shared helper, a convention test, a skill rule) before features. — `next` (limit), `parent-orchestrator` (order) (owner decision; raised from 3)
+- A child's final report names the head commit sha its gates ran on and the counts; a run once reported green from a stale log. — `parent-orchestrator`, `testing-standards` §1
 - After each merge batch the parent closes issues another PR finished and keeps the board true. — `parent-orchestrator` (owner decision)
 
 ### Flaky tests and CI [§9, §12]
 
-- A flaky test can be a product bug: find the root cause first, never loosen or retry it. — `testing-standards` §6
+- A bug or flake run proves the cause before changing code; a flake can be a product bug, and retries, longer timeouts, skips, serial mode and fewer workers are never the fix. — `testing-standards` §6, `parent-orchestrator`
 - Before blaming a PR for a red test, run the same test with `--repeat-each 10` on `main` (A/B). — `testing-standards` §6, `references/debugging.md`
 - Read the CI log for worker count and step times before optimising: a 2-CPU runner reported "1 worker" until the worker count was set. — `testing-standards` §10
 - CI minutes run out: a private repo's quota was used up in 8 days by per-push CI on drafts. Run workflows only on ready PRs with path filters, skip push-to-`main` runs, run browser tests nightly with a code-path skip and give non-code PRs a light workflow; a mixed PR went from about 35 to about 16 minutes and a docs-only PR to about 1. — `testing-standards` §10
@@ -116,7 +119,7 @@ These are **candidate, not approved**. They are not rules; each waits for the ow
 | Child session        | A session the parent started, usually running `/implement <n>`. Reports to the parent; never acts as the parent.                                                  |
 | Session orchestrator | The session running `/implement`. Writes briefs, starts every agent, runs gates, commits, opens the PR; writes no product code.                                   |
 | Agent                | A custom subagent in `.claude/agents/` with its own model, tools, turn limit and preloaded skills. Cannot start other agents.                                     |
-| Senior, junior       | Opus agents that decide or judge (planner, reviewers) and Sonnet agents that execute a precise brief and stop with a marker (implementers, test-engineer, fixer). |
+| Senior, junior       | Opus agents that decide or grade (planner, reviewers) and Sonnet agents that execute a precise brief and stop with a marker (implementers, test-engineer, fixer). |
 | Brief                | A short file per agent run under `.implement/<id>/briefs/`: role, read first, task, area, constraints, output, self-check. Paths, not content.                    |
 | Routing              | The table that maps touched paths to the implementer that owns them and the reviewers they add. The actual diff decides.                                          |
 | Fast track           | The shortened flow for a diff with only documentation and configuration: no test-engineer, no UI verification, code-reviewer only.                                |
@@ -130,6 +133,6 @@ These are **candidate, not approved**. They are not rules; each waits for the ow
 | Stacked PR           | A PR whose base is another unmerged PR's branch. Merge commits only; "builds on PR <n>; merge after".                                                                 |
 | Combined suite       | All ready PR branches merged onto `main` in sequence, with the full gate run on the result, before any is marked ready.                                           |
 | Part                 | A deployable or package with its own `CLAUDE.md`, skills and implementer (for example `apps/web`, `apps/api`).                                                    |
-| Handoff file         | The parent's file of live state (runs, questions, check-ins, next steps), written before `/compact` so a fresh session can continue.                              |
+| Handoff file         | The parent's dated file of live state (runs, questions, check-ins, next steps), written before `/compact` and read first after it, so a new session can continue. |
 | Lesson               | A learning saved by `/lesson` in exactly one AI file, after the owner's approval.                                                                                 |
 | Retro                | The periodic review of the AI files with the `ai-files` checklist, about every five runs.                                                                         |

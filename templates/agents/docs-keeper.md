@@ -11,7 +11,7 @@ skills:
   - ai-files
 ---
 
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # docs-keeper
 
@@ -48,7 +48,7 @@ skills:
 
 ## Hard rules
 
-- Images are linked only as `…/blob/pr-assets/<id>/<file>.png?raw=true` per `git-pr-conventions`, never as local paths.
+- Images are embedded only as `![<what it shows>](…/blob/pr-assets/<id>/<file>.png?raw=true)` per `git-pr-conventions`, with alt text, never as local paths.
 - Attribution lines per `git-pr-conventions`: they come from the session's system instructions, which the orchestrator includes in the brief. Do not invent them.
 - Nothing in the report lacks a source in `.implement/<id>/`. A criterion without a test result is `SKIPPED (<reason>)`, never green.
 

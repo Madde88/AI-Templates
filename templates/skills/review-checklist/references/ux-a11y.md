@@ -1,8 +1,8 @@
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # UX and accessibility: detailed checkpoints
 
-Functional UX, visual UX and accessibility checklist, WCAG 2.2 based and platform-neutral (web, and native mobile such as .NET MAUI). The grades follow `review-checklist`: a finding becomes MUST or SHOULD only when it breaks a requirement ID or demonstrably hinders the user. Add your requirement IDs to the lines.
+Functional UX, visual UX and accessibility checklist, WCAG 2.2 based and platform-neutral (web, and native mobile such as .NET MAUI). The grades follow `review-checklist`: a finding becomes MUST or SHOULD only when it breaks a requirement ID or demonstrably blocks the user. Add your requirement IDs to the lines.
 
 ## Touch targets and moving
 

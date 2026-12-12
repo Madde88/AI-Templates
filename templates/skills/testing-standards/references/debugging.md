@@ -1,4 +1,4 @@
-<!-- kit version 2026-12-01 -->
+<!-- kit version 2026-12-12 -->
 
 # Troubleshooting template
 
@@ -23,7 +23,7 @@ Add your project's own pitfalls here as you meet them. These are portable:
 - **Floating-point errors:** compare with tolerance, and check that units have not been mixed.
 - **Randomness and time:** a test that fails sometimes usually has unseeded randomness or a real clock. Seed it and move time in as a parameter.
 - **Database:** a test that fails only in CI often lacks isolation or depends on order. Run the test class alone.
-- **Flaky tests:** a test that sometimes fails can show a real bug in the product. Find the root cause first; never loosen the assertion or add a retry. Run the test repeatedly (`--repeat-each 10`) on `main` and on the branch (A/B) before blaming a PR.
+- **Flaky tests:** a test that sometimes fails can show a real bug in the product. Prove the root cause first; never loosen the assertion, add a retry or a longer timeout, skip it, or run it serially or with fewer workers. Run the test repeatedly (`--repeat-each 10`) on `main` and on the branch (A/B) before blaming a PR.
 - **Browser tests:** check the trace and screenshot from the first retry. Do not add fixed sleeps. A stale dev server from an earlier run can be reused: stop leftover servers first.
 - **Missing environment variables or keys:** a run that fails for a missing key costs a whole run; give the required environment in the brief.
 - **Generated code:** an error in generated files is fixed in the source or the generator, not in the file.

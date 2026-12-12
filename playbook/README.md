@@ -1,6 +1,6 @@
 # Agentic workflow playbook
 
-A multi-agent Claude Code workflow that takes an issue from plan to pull request at a stated quality bar, with one human owner who decides and merges. It is written from running the workflow in practice (kit version 2026-12-02) so that you can run it in a new .NET API, .NET MAUI or Next.js project, in the cloud (claude.ai/code) or locally (Claude Code CLI or desktop).
+A multi-agent Claude Code workflow that takes an issue from plan to pull request at a stated quality bar, with one human owner who decides and merges. It is written from running the workflow in practice (kit version 2026-12-12) so that you can run it in a new .NET API, .NET MAUI or Next.js project, in the cloud (claude.ai/code) or locally (Claude Code CLI or desktop).
 
 ## 0. How to read this
 
@@ -37,7 +37,7 @@ parent orchestrator ── the owner's own session: triage, relay, parent-only s
 session orchestrator ── a child session running /implement <n>: briefs, gates, commits, PR; writes no product code
   │ starts every agent itself (agents cannot start agents)
   ▼
-agents ── planner and reviewers (Opus) decide and judge; implementers, test-engineer, fixer (Sonnet) execute
+agents ── planner and reviewers (Opus) decide and assess; implementers, test-engineer, fixer (Sonnet) execute
 ```
 
 - **Parent orchestrator:** by default a session the owner started. It starts child sessions, triages and relays questions, does the parent-only steps below, and never implements new behaviour itself. Source: `.claude/skills/parent-orchestrator/SKILL.md`.
@@ -100,8 +100,8 @@ State the triage in one line before any work: "This is a project: planner, web-i
 | Role                                                                     | Model  | Why                                                                                                    |
 | ------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------ |
 | planner                                                                  | Opus   | Decides every architectural detail up front, so juniors never have to.                                 |
-| code-, security-, database-reviewer                                      | Opus   | Judging needs the strongest model; a reviewer also makes the architectural call a fix needs.           |
-| ux-reviewer                                                              | Sonnet | It judges against a written checklist and screenshots; the stronger model was not worth its cost there. |
+| code-, security-, database-reviewer                                      | Opus   | Assessing needs the strongest model; a reviewer also makes the architectural call a fix needs.           |
+| ux-reviewer                                                              | Sonnet | It grades against a written checklist and screenshots; the stronger model was not worth its cost there. |
 | Implementers per part, test-engineer, fixer, ui-verifier, docs-keeper    | Sonnet | They execute a precise brief or fix instruction; cheaper and faster, and they stop rather than decide. |
 | Research-first specialist (for example an illustrator agent)             | Opus   | Domain research before drawing; an exception, not the default.                                         |
 
@@ -212,7 +212,7 @@ Before tests: set <required env>, and stop any leftover dev server on <ports>.
 Run the full gate (<full gate command>) before the PR. Push once at the end.
 Cloud: unsubscribe from PR activity once your report is sent.
 Local stacked run: Base: <dependency branch>.
-Report in at most 10 lines: PR link, gate result, open questions.
+Report in at most 10 lines: PR link, gate result with the head commit sha it ran on and the counts, open questions.
 ```
 
 ## 9. Testing gates
@@ -222,9 +222,9 @@ Report in at most 10 lines: PR link, gate result, open questions.
 - **`SKIPPED` is never green.** An environment-dependent skip prints its reason and fails in CI (for example `APP_REQUIRE_DB=1`). Source: `testing-standards` §5.
 - **CI unavailable** (for example billing): the local full gate with the real database becomes authoritative; the PR says so under Validation. (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
 - **CI runs only what a change needs.** Workflows run on ready PRs only, with path filters; browser tests run nightly on `main` and skip a night with no code change; a PR without code runs a light workflow; long suites run once, before the PR is marked ready. Patterns: `templates/skills/testing-standards/SKILL.md` §10. _Why:_ a private repo's CI quota ran out in 8 days from per-push runs on drafts.
-- **A flaky test can be a product bug.** Find the root cause first, never loosen or retry; before blaming a PR for a red test, run it with `--repeat-each 10` on `main`.
+- **Diagnose before fixing.** A bug or flake run proves the cause (a failing test or a repeat run that shows it) before changing code; a flake can be a product bug. Retries, longer timeouts, skips, serial mode and fewer workers are never the fix. Before blaming a PR for a red test, run it with `--repeat-each 10` on `main`. Source: `testing-standards` §6.
 - **Reuse before writing.** Search the repo for an existing function, component, hook or constant first; review treats a re-implementation as a MUST (`coding-rules-general` Q5).
-- **A duplication gate keeps it that way.** A duplicate-code detector in the gate scans production code against a shrink-only baseline of duplicated lines, not a percentage, and names each clone pair as `file:line`. _Why:_ new code dilutes a percentage, so a new clone passes. Source: `testing-standards` §8.
+- **Shrink-only baselines keep it that way.** A duplicate-code detector scans production code against a baseline of duplicated lines, and a lint baseline counts the findings of rules turned on after code existed (naming, magic numbers); each fails above its baseline with `file:line` and below it until the baseline is lowered. Never a percentage. _Why:_ new code dilutes a percentage, so a new clone passes. Source: `testing-standards` §8.
 - **Environment pitfalls cost whole runs.** A missing rate-limit key made dozens of signed-in end-to-end tests fail, and a stale dev server without the key, reused by Playwright's `reuseExistingServer`, gave the same failure. Put the required environment and "stop leftover servers" in every brief and child prompt.
 - **Pure-refactor proof for test code:** the sorted test list before and after is identical, requirement IDs are equal, line counts before → after are stated, and an independent reviewer checks behavioural equivalence. A review states the measure it improves: "fewer tests" is not "shorter test code". (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
 - **Big audits are split per part** (duplication, constants, magic strings, naming, tests), one agent each plus a coverage check, and each ends with a lesson and a gate so the problem does not return. _Why:_ one agent skimming the whole repo misses things and leaves no guard behind. (observed; candidate in [lessons-learned](lessons-learned.md#candidates-not-approved))
