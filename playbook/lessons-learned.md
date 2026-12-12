@@ -59,7 +59,7 @@ Each line in the sections below is approved: its source is a rule in an AI file 
 - Read the documentation, not memory; for every AI-file change, read the Claude Code docs page first. — `docs-lookup` (owner decision)
 - Night mode: no text on routine events, only questions and blockers; one status when the runs are done, with what to merge and the open questions. — `parent-orchestrator` (owner decision)
 - Keep the handoff as a dated file and read the newest one right after a compaction or a restart. — `parent-orchestrator` (owner decision)
-- At most 4 active child runs, critical path first, then work that sets a pattern (a shared helper, a convention test, a skill rule) before features. — `next`, `parent-orchestrator` (owner decision; raised from 3)
+- At most 4 active child runs, critical path first, then work that sets a pattern (a shared helper, a convention test, a skill rule) before features. — `next` (limit), `parent-orchestrator` (order) (owner decision; raised from 3)
 - A child's final report names the head commit sha its gates ran on and the counts; a run once reported green from a stale log. — `parent-orchestrator`, `testing-standards` §1
 - After each merge batch the parent closes issues another PR finished and keeps the board true. — `parent-orchestrator` (owner decision)
 

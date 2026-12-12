@@ -100,7 +100,7 @@ State the triage in one line before any work: "This is a project: planner, web-i
 | Role                                                                     | Model  | Why                                                                                                    |
 | ------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------ |
 | planner                                                                  | Opus   | Decides every architectural detail up front, so juniors never have to.                                 |
-| code-, security-, database-reviewer                                      | Opus   | Judging needs the strongest model; a reviewer also makes the architectural call a fix needs.           |
+| code-, security-, database-reviewer                                      | Opus   | Assessing needs the strongest model; a reviewer also makes the architectural call a fix needs.           |
 | ux-reviewer                                                              | Sonnet | It grades against a written checklist and screenshots; the stronger model was not worth its cost there. |
 | Implementers per part, test-engineer, fixer, ui-verifier, docs-keeper    | Sonnet | They execute a precise brief or fix instruction; cheaper and faster, and they stop rather than decide. |
 | Research-first specialist (for example an illustrator agent)             | Opus   | Domain research before drawing; an exception, not the default.                                         |
